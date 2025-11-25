@@ -1,0 +1,85 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+</head>
+
+<body>
+    <div class="container-fluid">
+
+        <div class="container mx-auto mt-5 shadow-sm w-100 p-3">
+            <h2 class="text-center text-underline">PALINDROME CHECKER</h2>
+
+            <div class="alert alert-danger" role="alert" style="display: none;" id="warningMsg">Please enter a word!
+            </div>
+            <input type="text" class="form-control my-3" placeholder="Enter a word" id="word">
+            <button class="btn btn-info w-100 " onclick="checkWord()">Check word</button>
+            <p class="text-center mt-3" id="displayWord"></p>
+
+        </div>
+
+
+    </div>
+    <script>
+
+
+
+
+        function checkWord() {
+            let word = document.getElementById("word").value
+            let displayWord = document.getElementById("displayWord")
+            let warningMsg = document.getElementById("warningMsg")
+            displayWord.style.fontWeight = "bolder"
+            displayWord.style.fontFamily = ""
+
+            let splittedWord = word.split("")
+            console.log(splittedWord);
+
+            let reverseWord = splittedWord.reverse()
+            console.log(reverseWord);
+
+            let joinWord = reverseWord.join("")
+            console.log(joinWord);
+
+            // simple method
+            //   let newWord =  word.split("").reverse().join("")
+            //     console.log(newWord);
+
+
+            if (!word) {
+                warningMsg.style.display = "block"
+                // displayWord.innerHTML = `Please input a word`
+            }
+
+            else if (word == joinWord) {
+                displayWord.innerHTML = `"${word}" is a palindrome`
+                displayWord.style.color = "green"
+
+                document.getElementById("word").value = ""
+
+
+            }
+
+            else {
+                displayWord.innerHTML = `"${word}" is NOT a Palindrome`
+                displayWord.style.color = "red"
+                document.getElementById("word").value = ""
+            }
+
+
+
+
+
+
+
+        }
+
+
+    </script>
+</body>
+
+</html>
